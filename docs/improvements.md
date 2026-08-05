@@ -1,0 +1,15 @@
+- Language translation: 
+    - PT
+    - EN
+    - ES
+    - FR
+- Visual input for workout exercises:
+    - explanatory videos
+    - gifs
+    - photos
+- Export plans to pdf/csv or send them through email
+- Missing muscle focus: glutes, abs ...
+- Personalized workout plans:
+    - choose muscle groups
+    - workout days and session length
+    - text area with observations related to the workout
