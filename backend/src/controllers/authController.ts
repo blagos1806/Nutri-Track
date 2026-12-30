@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { getDb } from '../database/db';
 import { AuthRequest } from '../middleware/auth';
+import { JWT_SECRET } from '../config/env';
 
 interface UserRow {
   id: number;
@@ -13,9 +14,12 @@ interface UserRow {
 }
 
 function generateToken(userId: number, email: string): string {
-  const secret = process.env.JWT_SECRET || 'fallback-secret';
   const expiresIn = process.env.JWT_EXPIRES_IN || '7d';
-  return jwt.sign({ userId, email }, secret, { expiresIn } as jwt.SignOptions);
+  return jwt.sign(
+    { userId, email },
+    JWT_SECRET,
+    { expiresIn, algorithm: 'HS256' } as jwt.SignOptions
+  );
 }
 
 export async function register(req: Request, res: Response): Promise<void> {

@@ -1,9 +1,6 @@
+import './config/env';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
-import path from 'path';
-
-dotenv.config({ path: path.join(__dirname, '../.env') });
 
 import authRoutes from './routes/auth';
 import userRoutes from './routes/user';

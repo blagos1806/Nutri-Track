@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { JWT_SECRET } from '../config/env';
 
 export interface AuthRequest extends Request {
   userId?: number;
@@ -17,8 +18,21 @@ export function authenticate(req: AuthRequest, res: Response, next: NextFunction
   const token = authHeader.substring(7);
 
   try {
-    const secret = process.env.JWT_SECRET || 'fallback-secret';
-    const decoded = jwt.verify(token, secret) as { userId: number; email: string };
+    const decoded = jwt.verify(token, JWT_SECRET, {
+      algorithms: ['HS256'],
+    });
+
+    if (
+      typeof decoded !== 'object' ||
+      decoded === null ||
+      !Number.isInteger(decoded.userId) ||
+      decoded.userId <= 0 ||
+      typeof decoded.email !== 'string' ||
+      decoded.email.trim().length === 0
+    ) {
+      throw new Error('Invalid JWT payload');
+    }
+
     req.userId = decoded.userId;
     req.userEmail = decoded.email;
     next();
