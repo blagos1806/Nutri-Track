@@ -4,7 +4,7 @@ import path from 'path';
 const sourceDirectory =
   typeof __dirname === 'string' ? __dirname : process.cwd();
 
-dotenv.config({ path: path.join(sourceDirectory, '../.env') });
+dotenv.config({ path: path.join(sourceDirectory, '../../.env') });
 
 export function getRequiredJwtSecret(
   environment: NodeJS.ProcessEnv = process.env
